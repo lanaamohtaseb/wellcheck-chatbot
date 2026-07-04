@@ -1,0 +1,59 @@
+<!-- Floating chat widget: reusable on any page via base.html -->
+<div id="chatWidget" class="chat-widget">
+
+  <!-- Collapsed state: the round bubble button -->
+  <button id="widgetBubble" class="widget-bubble" aria-label="Open Wellcheck chat" aria-expanded="false">
+    <svg class="icon-chat" width="26" height="26" viewBox="0 0 24 24" fill="none">
+      <path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"
+        stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+    </svg>
+    <svg class="icon-close" width="20" height="20" viewBox="0 0 24 24" fill="none">
+      <path d="M6 6l12 12M18 6L6 18" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/>
+    </svg>
+  </button>
+
+  <!-- Expanded state: the chat panel (hidden until the bubble is clicked) -->
+  <div id="widgetPanel" class="widget-panel" hidden>
+    <header class="widget-header">
+      <div class="widget-brand">
+        <span class="widget-brand-mark" aria-hidden="true">+</span>
+        <div>
+          <div class="widget-brand-name">Wellcheck</div>
+          <div class="widget-tagline">General guidance — not a diagnosis</div>
+        </div>
+      </div>
+      <button id="widgetMinimize" class="widget-minimize" aria-label="Minimize chat">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none">
+          <path d="M6 15l6-6 6 6" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" transform="rotate(180 12 12)"/>
+        </svg>
+      </button>
+    </header>
+
+    <div class="widget-disclaimer">
+      Wellcheck offers general information only. If this is an emergency, call your local emergency number.
+    </div>
+
+    <main class="widget-messages" id="chatWindow" aria-live="polite">
+      <div class="msg msg-bot">
+        <div class="avatar avatar-bot" aria-hidden="true">+</div>
+        <div class="msg-bubble">
+          Hi — tell me what you're experiencing and I'll ask a few questions before offering general guidance.
+        </div>
+      </div>
+    </main>
+
+    <form class="widget-composer" id="composerForm">
+      <textarea
+        id="messageInput"
+        placeholder="Describe what you're feeling…"
+        rows="1"
+        required
+      ></textarea>
+      <button type="submit" id="sendBtn" aria-label="Send message">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none">
+          <path d="M4 12h15M13 6l6 6-6 6" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+        </svg>
+      </button>
+    </form>
+  </div>
+</div>

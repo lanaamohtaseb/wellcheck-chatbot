@@ -1,0 +1,237 @@
+/* ============ Header ============ */
+.site-header {
+  border-bottom: 1px solid var(--line);
+  background: var(--paper);
+}
+
+.site-header-inner {
+  max-width: 1040px;
+  margin: 0 auto;
+  padding: 16px 28px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.site-brand {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.site-brand-mark {
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
+  background: var(--sage);
+  color: var(--paper);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 15px;
+}
+
+.site-brand-name {
+  font-family: var(--font-display);
+  font-weight: 600;
+  font-size: 18px;
+  color: var(--sage-deep);
+}
+
+/* ============ Shared CTA button ============ */
+.btn-cta {
+  border: none;
+  background: var(--sage-deep);
+  color: var(--paper);
+  font-family: var(--font-body);
+  font-weight: 600;
+  font-size: 15px;
+  padding: 13px 26px;
+  border-radius: 999px;
+  cursor: pointer;
+  transition: background 0.15s ease, transform 0.15s ease;
+}
+
+.btn-cta:hover { background: var(--sage); transform: translateY(-1px); }
+
+.btn-cta-small { padding: 9px 18px; font-size: 13.5px; }
+
+/* ============ Hero ============ */
+.hero {
+  position: relative;
+  padding: 96px 28px 40px;
+  overflow: hidden;
+}
+
+.hero-inner {
+  max-width: 640px;
+  margin: 0 auto;
+  text-align: center;
+  position: relative;
+  z-index: 1;
+}
+
+.hero-eyebrow {
+  font-size: 13px;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: var(--sage);
+  font-weight: 600;
+  margin: 0 0 18px;
+}
+
+.hero-headline {
+  font-family: var(--font-display);
+  font-size: 46px;
+  line-height: 1.15;
+  color: var(--sage-deep);
+  margin: 0 0 20px;
+  font-weight: 600;
+  letter-spacing: -0.01em;
+}
+
+.hero-sub {
+  font-size: 17px;
+  line-height: 1.6;
+  color: #55625c;
+  margin: 0 0 32px;
+}
+
+/* Signature element: a heartbeat pulse line beneath the hero content,
+   drawing itself in on load and then idling with a slow glow. */
+.pulse-wrap {
+  margin-top: 56px;
+  height: 90px;
+  color: var(--sage);
+  opacity: 0.55;
+}
+
+.pulse-line {
+  width: 100%;
+  height: 100%;
+  stroke-dasharray: 900;
+  stroke-dashoffset: 900;
+  animation: draw-pulse 1.8s ease-out forwards, pulse-glow 3.5s ease-in-out 1.8s infinite;
+}
+
+@keyframes draw-pulse {
+  to { stroke-dashoffset: 0; }
+}
+
+@keyframes pulse-glow {
+  0%, 100% { opacity: 0.4; }
+  50% { opacity: 0.75; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .pulse-line { animation: none; stroke-dashoffset: 0; }
+}
+
+/* ============ Section title (shared) ============ */
+.section-title {
+  font-family: var(--font-display);
+  font-size: 28px;
+  color: var(--sage-deep);
+  text-align: center;
+  margin: 0 0 40px;
+  font-weight: 600;
+}
+
+/* ============ How it works ============ */
+.how {
+  padding: 64px 28px;
+  background: var(--paper);
+  border-top: 1px solid var(--line);
+  border-bottom: 1px solid var(--line);
+}
+
+.how-inner { max-width: 940px; margin: 0 auto; }
+
+.how-steps {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 32px;
+}
+
+.how-step-num {
+  display: block;
+  font-family: var(--font-display);
+  font-size: 15px;
+  color: var(--sage);
+  font-weight: 600;
+  margin-bottom: 10px;
+}
+
+.how-step h3 {
+  font-family: var(--font-display);
+  color: var(--sage-deep);
+  font-size: 18px;
+  margin: 0 0 8px;
+}
+
+.how-step p {
+  font-size: 14.5px;
+  line-height: 1.6;
+  color: #55625c;
+  margin: 0;
+}
+
+/* ============ Trust section ============ */
+.trust { padding: 64px 28px; }
+
+.trust-inner { max-width: 780px; margin: 0 auto; }
+
+.trust-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 28px;
+}
+
+.trust-col {
+  background: var(--paper);
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  padding: 24px 26px;
+}
+
+.trust-col-title {
+  font-family: var(--font-display);
+  font-size: 16px;
+  margin: 0 0 14px;
+  font-weight: 600;
+}
+
+.trust-col-title--yes { color: var(--sage-deep); }
+.trust-col-title--no { color: #9a5a2b; }
+
+.trust-col ul {
+  margin: 0;
+  padding-left: 18px;
+}
+
+.trust-col li {
+  font-size: 14px;
+  line-height: 1.7;
+  color: #46524d;
+}
+
+/* ============ Footer ============ */
+.site-footer {
+  text-align: center;
+  padding: 32px 28px 40px;
+  color: #8a938d;
+  font-size: 12.5px;
+  line-height: 1.7;
+}
+
+.site-footer-credit { color: #b0b7b1; }
+
+/* ============ Responsive ============ */
+@media (max-width: 720px) {
+  .hero { padding: 64px 20px 24px; }
+  .hero-headline { font-size: 32px; }
+  .hero-sub { font-size: 15.5px; }
+  .how-steps { grid-template-columns: 1fr; gap: 28px; }
+  .trust-grid { grid-template-columns: 1fr; }
+  .section-title { font-size: 22px; }
+}

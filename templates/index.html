@@ -1,0 +1,102 @@
+{% extends "base.html" %}
+
+{% block content %}
+
+<header class="site-header">
+  <div class="site-header-inner">
+    <div class="site-brand">
+      <span class="site-brand-mark" aria-hidden="true">+</span>
+      <span class="site-brand-name">Wellcheck</span>
+    </div>
+    <button class="btn-cta btn-cta-small js-open-chat">Start a conversation</button>
+  </div>
+</header>
+
+<section class="hero">
+  <div class="hero-inner">
+    <p class="hero-eyebrow">General health guidance, not a diagnosis</p>
+    <h1 class="hero-headline">
+      Not sure what's<br>going on with you?
+    </h1>
+    <p class="hero-sub">
+      Describe what you're feeling. Wellcheck asks the questions a good
+      first conversation would, explains what's commonly going on, and
+      tells you plainly when it's time to see someone.
+    </p>
+    <button class="btn-cta js-open-chat">Start a conversation</button>
+
+    <div class="pulse-wrap" aria-hidden="true">
+      <svg class="pulse-line" viewBox="0 0 800 120" preserveAspectRatio="none">
+        <path d="M0,60 L180,60 L210,20 L240,100 L270,40 L300,60 L800,60"
+              fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+      </svg>
+    </div>
+  </div>
+</section>
+
+<section class="how">
+  <div class="how-inner">
+    <h2 class="section-title">How it works</h2>
+    <div class="how-steps">
+      <div class="how-step">
+        <span class="how-step-num">01</span>
+        <h3>Describe what you feel</h3>
+        <p>In your own words — no medical vocabulary required. A headache, a weird ache, something that's been off for days.</p>
+      </div>
+      <div class="how-step">
+        <span class="how-step-num">02</span>
+        <h3>Answer a few questions</h3>
+        <p>Duration, severity, what makes it better or worse — the same things a doctor would ask first.</p>
+      </div>
+      <div class="how-step">
+        <span class="how-step-num">03</span>
+        <h3>Get clear next steps</h3>
+        <p>Common explanations, sensible self-care, and a plain answer on whether it's time to see a professional.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="trust">
+  <div class="trust-inner">
+    <h2 class="section-title">What Wellcheck is — and isn't</h2>
+    <div class="trust-grid">
+      <div class="trust-col">
+        <h3 class="trust-col-title trust-col-title--yes">Wellcheck does</h3>
+        <ul>
+          <li>Ask clarifying questions about your symptoms</li>
+          <li>Explain common, general causes in plain language</li>
+          <li>Suggest sensible self-care for mild issues</li>
+          <li>Tell you clearly when to seek real medical care</li>
+        </ul>
+      </div>
+      <div class="trust-col">
+        <h3 class="trust-col-title trust-col-title--no">Wellcheck doesn't</h3>
+        <ul>
+          <li>Diagnose any condition</li>
+          <li>Prescribe medication or specific dosages</li>
+          <li>Replace a licensed healthcare provider</li>
+          <li>Handle medical emergencies — call local emergency services instead</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer class="site-footer">
+  <p>Wellcheck offers general information only and is not a substitute for professional medical advice.</p>
+  <p class="site-footer-credit">Built with Flask &amp; NVIDIA Nemotron 3, via OpenRouter.</p>
+</footer>
+
+{% endblock %}
+
+{% block extra_scripts %}
+<script>
+  // Wire up every "Start a conversation" button to open the chat widget
+  document.querySelectorAll('.js-open-chat').forEach((btn) => {
+    btn.addEventListener('click', () => {
+      document.getElementById('widgetBubble').click();
+    });
+  });
+</script>
+{% endblock %}
