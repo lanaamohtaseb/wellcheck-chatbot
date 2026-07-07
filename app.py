@@ -1,7 +1,13 @@
 import os
 import json
 import requests
+import weaviate
 from flask import Flask, request, jsonify, render_template, Response, stream_with_context
+from dotenv import load_dotenv
+from weaviate.classes.init import Auth
+from weaviate.classes.query import MetadataQuery
+
+load_dotenv()
 
 app = Flask(__name__)
 
@@ -12,6 +18,66 @@ app = Flask(__name__)
 OPENROUTER_API_KEY = os.environ.get("OPENROUTER_API_KEY", "")
 OPENROUTER_URL = "https://openrouter.ai/api/v1/chat/completions"
 MODEL = "nvidia/nemotron-3-super-120b-a12b:free"
+
+# --- Weaviate setup (for retrieval-augmented context) ---
+# We connect once when the app starts, rather than per-request, since
+# opening a new connection on every chat message would be wasteful.
+MEDICAL_COLLECTION_NAME = "MedicalKnowledge"
+weaviate_client = None
+
+try:
+    weaviate_client = weaviate.connect_to_weaviate_cloud(
+        cluster_url=os.environ["WEAVIATE_URL"],
+        auth_credentials=Auth.api_key(os.environ["WEAVIATE_API_KEY"]),
+        headers={
+            "X-Cohere-Api-Key": os.environ["COHERE_APIKEY"],
+        },
+    )
+    print("[weaviate] Connected successfully.")
+except Exception as e:
+    # If Weaviate can't connect (missing keys, network issue, etc.), the
+    # chatbot should still work — just without retrieval augmentation.
+    print(f"[weaviate] Could not connect, continuing without retrieval: {e}")
+    weaviate_client = None
+
+
+def retrieve_context(user_message: str, limit: int = 2) -> str:
+    """
+    Searches the MedicalKnowledge collection for topics related to the
+    user's message, and returns their content as a single text block to
+    feed the AI model as extra context. Returns an empty string if
+    Weaviate is unavailable or nothing relevant is found.
+    """
+    if weaviate_client is None:
+        return ""
+
+    try:
+        collection = weaviate_client.collections.use(MEDICAL_COLLECTION_NAME)
+        response = collection.query.near_text(
+            query=user_message,
+            limit=limit,
+            return_metadata=MetadataQuery(distance=True),
+        )
+
+        # Only keep reasonably close matches — a high distance means the
+        # topic isn't actually related, and we don't want to force
+        # irrelevant information into the model's context.
+        relevant_chunks = [
+            obj.properties["content"]
+            for obj in response.objects
+            if obj.metadata.distance is not None and obj.metadata.distance < 0.4
+        ]
+
+        if not relevant_chunks:
+            print(f"[weaviate] No relevant match found for: '{user_message}'")
+            return ""
+
+        print(f"[weaviate] Found {len(relevant_chunks)} relevant chunk(s) for: '{user_message}'")
+        return "\n\n".join(relevant_chunks)
+
+    except Exception as e:
+        print(f"[weaviate] Retrieval failed, continuing without it: {e}")
+        return ""
 
 # System prompt: keeps the bot in "helpful health info" mode,
 # not "diagnose and prescribe" mode.
@@ -55,6 +121,22 @@ def chat():
         return jsonify({"error": "Empty message."}), 400
 
     messages = [{"role": "system", "content": SYSTEM_PROMPT}]
+
+    # Retrieval step: look up relevant health topics from our Weaviate
+    # knowledge base based on what the user just said, and if we find
+    # anything relevant, hand it to the model as extra grounding context.
+    retrieved = retrieve_context(user_message)
+    if retrieved:
+        messages.append({
+            "role": "system",
+            "content": (
+                "Reference information that may be relevant to the user's "
+                "message (use it if helpful, but don't mention where it came "
+                "from, and ignore it if it doesn't actually apply):\n\n"
+                f"{retrieved}"
+            ),
+        })
+
     messages.extend(history)
     messages.append({"role": "user", "content": user_message})
 
